@@ -1,0 +1,63 @@
+<form class="k-form" id="quote-form" method="post" action="{{ request.path }}#{{ quote_anchor }}" novalidate>
+	{% csrf_token %}
+	{% if quote_form.errors %}
+	<div class="k-form__errors" role="alert">
+		{% if quote_form.non_field_errors %}{% for error in quote_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}{% else %}<p>Please check the highlighted fields below.</p>{% endif %}
+	</div>
+	{% endif %}
+	{% for message in messages %}<p class="k-form__success" role="status">{{ message }}</p>{% endfor %}
+	<div class="k-form__trap" aria-hidden="true">
+		<label for="f-website">Leave this field empty</label>
+		{{ quote_form.website }}
+	</div>
+	<div class="row g-3">
+		<div class="col-12">
+			<label for="f-name">Full name <span aria-hidden="true">*</span></label>
+			{{ quote_form.name }}
+			<p class="k-field-error" id="f-name-error">{{ quote_form.name.errors|first|default:"" }}</p>
+		</div>
+		<div class="col-md-6">
+			<label for="f-email">Email address <span aria-hidden="true">*</span></label>
+			{{ quote_form.email }}
+			<p class="k-field-error" id="f-email-error">{{ quote_form.email.errors|first|default:"" }}</p>
+		</div>
+		<div class="col-md-6">
+			<label for="f-phone">Contact number <span aria-hidden="true">*</span></label>
+			{{ quote_form.phone }}
+			<p class="k-field-error" id="f-phone-error">{{ quote_form.phone.errors|first|default:"" }}</p>
+		</div>
+		<div class="col-md-6">
+			<label for="f-service">Service <span aria-hidden="true">*</span></label>
+			{{ quote_form.service }}
+			<p class="k-field-error" id="f-service-error">{{ quote_form.service.errors|first|default:"" }}</p>
+		</div>
+		<div class="col-md-6">
+			<label for="f-package">Package <span aria-hidden="true">*</span></label>
+			{{ quote_form.package }}
+			<p class="k-field-error" id="f-package-error">{{ quote_form.package.errors|first|default:"" }}</p>
+		</div>
+		<div class="col-12">
+			<label for="f-addon">Additional picnic or hiking package <span class="k-optional">(optional)</span></label>
+			{{ quote_form.addon }}
+		</div>
+		<div class="col-md-6">
+			<label for="f-date">Preferred date <span aria-hidden="true">*</span></label>
+			{{ quote_form.date }}
+			<p class="k-field-error" id="f-date-error">{{ quote_form.date.errors|first|default:"" }}</p>
+		</div>
+		<div class="col-md-6">
+			<label for="f-people">Number of people <span aria-hidden="true">*</span></label>
+			{{ quote_form.people }}
+			<p class="k-form__helper" id="f-people-help">Maximum group size: To be confirmed. Ask us whether there is a maximum per booking or section.</p>
+			<p class="k-field-error" id="f-people-error">{{ quote_form.people.errors|first|default:"" }}</p>
+		</div>
+		<div class="col-12">
+			<label for="f-notes">Additional requests <span class="k-optional">(optional)</span></label>
+			{{ quote_form.notes }}
+		</div>
+		<div class="col-12">
+			<button type="submit" class="k-btn k-btn--solid k-btn--lg k-btn--block" id="quote-submit">Submit Quote Request</button>
+			<p class="k-form__note">Your request will be sent securely to the booking team by email.</p>
+		</div>
+	</div>
+</form>

@@ -6,16 +6,16 @@
 			<span class="k-brand__name">Khovhe Yavhimbi<small>Hiking &amp; Camping</small></span>
 		</a>
 		<nav class="k-nav" id="k-nav" aria-label="Main">
-			<a href="index.html#about">About</a>
+			<a href="about.html"{% if request.path == '/about.html' %} class="is-active" aria-current="page"{% endif %}>About</a>
 			<details class="k-nav-dropdown">
-				<summary>What to do</summary>
+				<summary>Packages</summary>
 				<div class="k-nav-dropdown__menu">
-					<a href="index.html#experiences">Picnics</a>
-					<a href="packages.html#camping-packages">Camping</a>
+					<a href="picnics.html">Picnics</a>
+					<a href="camping.html">Camping</a>
 					<a href="hiking.html">Hiking</a>
+					<a href="packages.html">All packages</a>
 				</div>
 			</details>
-			<a href="packages.html">Packages</a>
 			<a href="index.html#contact">Contact</a>
 			<a href="request-quote.html" class="k-btn k-btn--solid k-nav__cta">Request a Quote</a>
 		</nav>

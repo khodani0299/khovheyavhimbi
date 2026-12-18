@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-ZA">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Camping – Khovhe Yavhimbi</title>
+	<meta name="description" content="Camp at Khovhe Yavhimbi in a ready-made tent with a camping bed, firewood, a hot-water toilet and shower, the pool and hiking. Combos from R750 per night, or bring your own tent for R400.">
+	<meta name="theme-color" content="#3E5038">
+	<script>document.documentElement.className+=" js"</script>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32'%3E%3Cpath d='M1 30 17 6l7 10 5-7 18 21z' fill='%232E4636'/%3E%3C/svg%3E">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Jost:wght@400;500&display=swap">
+	<link rel="stylesheet" href="{% static 'css/khovhe.css' %}">
+</head>
+<body class="k-camp">
+{% include "partials/page-loader.html" %}
+{% include "partials/icons.html" %}
+
+{% include "partials/header.html" %}
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="k-camp-hero" aria-labelledby="camp-title">
+	<img class="k-camp-hero__img" src="{% static 'images/khovhe/hero.webp' %}" alt="Canvas tents on a stone platform beside the pool, with trees and mountains behind" fetchpriority="high">
+	<div class="k-camp-hero__shade" aria-hidden="true"></div>
+	<div class="k-camp-hero__content">
+		<p class="k-camp-hero__eyebrow">Tents among old trees, mountains in view</p>
+		<h1 id="camp-title">Wake Up to the Mountains</h1>
+		<p class="k-camp-hero__lead">We set up the tent, the bed and the firewood. You bring your people and slow down for a night or two.</p>
+		<a class="k-pill k-pill--khaki" href="request-quote.html?service=Camping%20stay&amp;package=Not%20sure%20yet">Request a Quote</a>
+	</div>
+	<svg class="k-camp-wave k-camp-wave--to-green" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 72C240 22 520 2 760 30s480 62 680 32v58H0z"/></svg>
+</section>
+
+<!-- ================= AT A GLANCE ================= -->
+<section class="k-camp-stats" aria-label="Camping at a glance">
+	<ul class="k-camp-stats__list">
+		<li>
+			<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 24 8l20 32zM24 8v32M17 40l7-12 7 12M2 40h44"/></svg>
+			<span>From R750 <br>per Night</span>
+		</li>
+		<li>
+			<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c2 7 10 10 10 19a10 10 0 0 1-20 0c0-5 3-7 4-11 2 3 3 4 5 4-1-5-1-8 1-12zM8 42l32-6M8 36l32 6"/></svg>
+			<span>Two Bags of Wood <br>Included</span>
+		</li>
+		<li>
+			<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 44V14a8 8 0 0 1 16 0M19 14h14l-7 6zM22 26v2m4-2v2m4-2v2m-6 5v2m4-2v2m-8 3v2m12-2v2"/></svg>
+			<span>Hot-Water Toilet <br>and Shower</span>
+		</li>
+	</ul>
+	<svg class="k-camp-wave k-camp-wave--to-butter" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92c300 20 520-66 820-60s440 58 620 48v40H0z"/></svg>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="k-camp-intro" aria-labelledby="intro-title">
+	<div class="k-camp-wrap k-camp-intro__grid">
+		<div class="k-camp-intro__copy k-reveal">
+			<h2 id="intro-title">Camping Shouldn&rsquo;t Mean Roughing It</h2>
+			<hr>
+			<p>You want a night outdoors. But planning a camping trip usually comes with a list of questions:</p>
+			<ul>
+				<li>Where will we sleep comfortably?</li>
+				<li>Is there a hot shower and a proper toilet?</li>
+				<li>Is the site safe once it gets dark?</li>
+			</ul>
+			<p>Here it&rsquo;s sorted before you arrive: a tent on a paved platform, a camping bed, a hot-water toilet and shower, and a fence with an electric gate.</p>
+			<hr>
+		</div>
+		<figure class="k-camp-intro__photo k-reveal">
+			<img src="{% static 'images/khovhe/camping.webp' %}" alt="Inside a canvas tent: a made bed with white linen, a sage blanket and string lights" loading="lazy">
+			<span class="k-camp-badge" aria-hidden="true">
+				<svg viewBox="0 0 48 32"><path d="M1 30 17 6l7 10 5-7 18 21z" fill="currentColor"/><path d="M17 6l-4 6 4-2 3 4z" fill="#A6A065" opacity=".7"/></svg>
+			</span>
+		</figure>
+	</div>
+	<svg class="k-camp-wave k-camp-wave--to-shell" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44C320 2 620 32 900 62s400 18 540-6v64H0z"/></svg>
+</section>
+
+<!-- ================= COMBOS ================= -->
+<section class="k-camp-combos" id="combos" aria-labelledby="combos-title">
+	<div class="k-camp-wrap">
+		<header class="k-camp-head k-reveal">
+			<h2 id="combos-title">Choose Your Camping Combo</h2>
+			<p>Every combo includes a camping bed, the braai area, two bags of wood, hiking and the pool.</p>
+		</header>
+		<div class="k-camp-cards">
+			<article class="k-camp-card k-camp-card--khaki k-reveal">
+				<img src="{% static 'images/khovhe/tent-b.webp' %}" alt="A peaked inflatable tent with arched windows and a made bed inside" loading="lazy">
+				<div class="k-camp-card__body">
+					<p class="k-camp-card__tag">Combo 3</p>
+					<h3>Mid Range Tent</h3>
+					<p class="k-camp-card__price">R750 <span>per night</span></p>
+					<p>A peaked inflatable tent with arched windows and a camping bed.</p>
+					<a class="k-pill k-pill--green" href="request-quote.html?service=Camping%20stay&amp;package=Combo%203">Request Combo 3</a>
+				</div>
+			</article>
+			<article class="k-camp-card k-camp-card--butter k-reveal">
+				<img src="{% static 'images/khovhe/tent-a.webp' %}" alt="Inside an A-frame tent: a wooden bed, white linen and string lights" loading="lazy">
+				<div class="k-camp-card__body">
+					<p class="k-camp-card__tag">Combo 5</p>
+					<h3>VIP Tent</h3>
+					<p class="k-camp-card__price">R850 <span>per night</span></p>
+					<p>A spacious A-frame tent with a wooden bed and string lights overhead.</p>
+					<a class="k-pill k-pill--khaki" href="request-quote.html?service=Camping%20stay&amp;package=Combo%205">Request Combo 5</a>
+				</div>
+			</article>
+			<article class="k-camp-card k-camp-card--green k-reveal">
+				<img src="{% static 'images/khovhe/OOSP4607.JPG' %}" alt="An A-frame tent on a paved platform, with a camping bed on the lawn in front" loading="lazy">
+				<div class="k-camp-card__body">
+					<p class="k-camp-card__tag">Luxury Combo</p>
+					<h3>A-Frame on the Lawn</h3>
+					<p class="k-camp-card__price">R850</p>
+					<p>The A-frame tent with a camping bed out on the lawn. Inclusions to be confirmed.</p>
+					<a class="k-pill k-pill--cream" href="request-quote.html?service=Camping%20stay&amp;package=Luxury%20Combo">Request Luxury Combo</a>
+				</div>
+			</article>
+		</div>
+		<p class="k-camp-note">Actual product may vary from image.</p>
+	</div>
+	<svg class="k-camp-wave k-camp-wave--to-green" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70c260-50 560-56 840-24s420 40 600 14v60H0z"/></svg>
+</section>
+
+<!-- ================= INCLUDED ================= -->
+<section class="k-camp-included" aria-labelledby="included-title">
+	<div class="k-camp-wrap">
+		<header class="k-camp-head k-camp-head--light k-reveal">
+			<h2 id="included-title">What Every Overnight Stay Includes</h2>
+		</header>
+		<ul class="k-camp-included__list k-reveal">
+			<li><span class="k-camp-icon" aria-hidden="true"><svg><use href="#i-bed"/></svg></span>Camping bed</li>
+			<li><span class="k-camp-icon" aria-hidden="true"><svg><use href="#i-braai"/></svg></span>Access to the braai area</li>
+			<li><span class="k-camp-icon" aria-hidden="true"><svg><use href="#i-wood"/></svg></span>Two bags of wood</li>
+			<li><span class="k-camp-icon" aria-hidden="true"><svg><use href="#i-shower"/></svg></span>Toilet and shower with hot water</li>
+			<li><span class="k-camp-icon" aria-hidden="true"><svg><use href="#i-hike"/></svg></span>Hiking</li>
+			<li><span class="k-camp-icon" aria-hidden="true"><svg><use href="#i-pool"/></svg></span>Swimming pool</li>
+			<li><span class="k-camp-icon" aria-hidden="true"><svg><use href="#i-gate"/></svg></span>Secure facility with a fence and electric gate</li>
+			<li><span class="k-camp-icon" aria-hidden="true"><svg><use href="#i-bulb"/></svg></span>String lights in the evenings</li>
+		</ul>
+	</div>
+	<svg class="k-camp-wave k-camp-wave--to-butter" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 84c240 26 520-58 800-54s460 62 640 44v46H0z"/></svg>
+</section>
+
+<!-- ================= OWN TENT ================= -->
+<section class="k-camp-own" aria-labelledby="own-title">
+	<div class="k-camp-wrap k-camp-own__inner k-reveal">
+		<div>
+			<p class="k-camp-own__eyebrow">Your tent, your way</p>
+			<h2 id="own-title">Bring Your Own Tent: R400</h2>
+			<p>Pitch your own tent and still enjoy the braai area, the hot-water facilities, the pool and the trails.</p>
+		</div>
+		<a class="k-pill k-pill--green" href="request-quote.html?service=Camping%20stay&amp;package=Camp%20with%20your%20own%20tent">Request a Quote</a>
+	</div>
+	<svg class="k-camp-wave k-camp-wave--to-shell" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c300-36 620 6 900 36s400 8 540-10v54H0z"/></svg>
+</section>
+
+<!-- ================= GOOD TO KNOW ================= -->
+<section class="k-camp-know" aria-labelledby="know-title">
+	<div class="k-camp-wrap">
+		<header class="k-camp-head k-reveal">
+			<h2 id="know-title">Good to Know</h2>
+			<p>We&rsquo;ll confirm these details with you when we reply to your quote request.</p>
+		</header>
+		<dl class="k-camp-know__list k-reveal">
+			<div><dt>Check-in and check-out</dt><dd>To be confirmed</dd></div>
+			<div><dt>What to bring</dt><dd>To be confirmed</dd></div>
+			<div><dt>Payment and deposit</dt><dd>To be confirmed</dd></div>
+			<div><dt>Cancellation policy</dt><dd>To be confirmed</dd></div>
+		</dl>
+		<div class="k-camp-know__cta k-reveal">
+			<p>Questions? Call <a href="tel:+27719168286">071 916 8286</a> or <a href="tel:+27762065657">076 206 5657</a>.</p>
+			<a class="k-pill k-pill--green" href="request-quote.html?service=Camping%20stay&amp;package=Not%20sure%20yet">Plan Your Stay</a>
+		</div>
+	</div>
+	<svg class="k-camp-wave k-camp-wave--to-footer" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 76c280-44 560-50 840-20s420 36 600 12v52H0z"/></svg>
+</section>
+
+</main>
+
+{% include "partials/footer.html" %}
+<script src="{% static 'js/khovhe.js' %}"></script>
+</body>
+</html>

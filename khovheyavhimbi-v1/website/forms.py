@@ -11,18 +11,34 @@ HIKING_PACKAGES = (
     "Hiking to Meditation Area and Rock Flowing Water only, with coffee break",
     "Hiking to Meditation Area, Rock Flowing Water and Matalelani, back to Camp Site, with coffee break",
 )
-PACKAGE_CHOICES = (
-    "Not sure yet",
+CAMPING_PACKAGES = (
     "Combo 3",
     "Combo 5",
     "Luxury Combo",
     "Camp with your own tent",
+)
+PACKAGE_CHOICES = (
+    "Not sure yet",
+    *CAMPING_PACKAGES,
     *HIKING_PACKAGES,
     *PICNIC_PACKAGES,
 )
+SERVICE_FOR_PACKAGE = {
+    **{name: "Camping stay" for name in CAMPING_PACKAGES},
+    **{name: "Hike" for name in HIKING_PACKAGES},
+    **{name: "Picnic" for name in PICNIC_PACKAGES},
+}
 
 
 class QuoteRequestForm(forms.Form):
+    # Spam trap: hidden from people, often filled in by bots.
+    website = forms.CharField(
+        required=False,
+        widget=forms.TextInput(
+            attrs={"id": "f-website", "autocomplete": "off", "tabindex": "-1"}
+        ),
+    )
+
     name = forms.CharField(
         max_length=100,
         widget=forms.TextInput(
@@ -108,3 +124,18 @@ class QuoteRequestForm(forms.Form):
         if preferred_date < timezone.localdate():
             raise ValidationError("Choose today or a future date.")
         return preferred_date
+
+    def clean(self):
+        cleaned = super().clean()
+        service = cleaned.get("service")
+        expected = SERVICE_FOR_PACKAGE.get(cleaned.get("package"))
+        if service and expected and service != expected:
+            self.add_error(
+                "package",
+                f"This package is for a {expected.lower()}. Change the service or choose another package.",
+            )
+        return cleaned
+
+    @property
+    def is_spam(self):
+        return bool(self.cleaned_data.get("website"))

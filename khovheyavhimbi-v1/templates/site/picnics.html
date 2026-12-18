@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-ZA">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Picnics – Khovhe Yavhimbi</title>
+	<meta name="description" content="Couple, Family and Group picnics at Khovhe Yavhimbi. Mats, pillows, a full basket set, an electric cooler, snacks and swimming pool access are included.">
+	<meta name="theme-color" content="#22432E">
+	<script>document.documentElement.className+=" js"</script>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32'%3E%3Cpath d='M1 30 17 6l7 10 5-7 18 21z' fill='%232E4636'/%3E%3C/svg%3E">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Jost:wght@400;500&display=swap">
+	<link rel="stylesheet" href="{% static 'css/khovhe.css' %}">
+</head>
+<body class="k-pic">
+{% include "partials/page-loader.html" %}
+{% include "partials/icons.html" %}
+
+{% include "partials/header.html" %}
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="k-pic-hero" aria-labelledby="pic-title">
+	<img class="k-pic-hero__img" src="{% static 'images/khovhe/picnic.webp' %}" alt="Picnic table and chairs on a paved platform beneath an old tree" fetchpriority="high">
+	<div class="k-pic-hero__shade" aria-hidden="true"></div>
+	<div class="k-pic-hero__content">
+		<h1 id="pic-title">Make Room for <br>Time Together</h1>
+		<p>Picnics at Khovhe Yavhimbi</p>
+	</div>
+	<svg class="k-pic-hero__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c60-26 130-30 190-6s120 34 190 8 130-40 200-18 110 40 190 30 120-44 200-40 130 36 200 30 100-30 140-24 70 18 130 10V90H0z"/></svg>
+</section>
+
+<!-- ================= EMBLEM + PAGE NAV ================= -->
+<div class="k-pic-wrap k-pic-brand">
+	<span class="k-pic-emblem" aria-hidden="true">
+		<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M8 44 24 24l6 8 6-9 20 21"/><path d="M10 48c8-3 14 3 22 0s14-3 22 0M14 53c6-2 12 2 18 0s12-2 18 0"/><path d="M32 6v9m0-4c-3-3-6-2-7 0 2 2 5 2 7 0zm0 0c3-3 6-2 7 0-2 2-5 2-7 0z"/></svg>
+	</span>
+	<p class="k-pic-brand__name">Picnic Experiences</p>
+
+	<nav class="k-pic-nav" aria-label="On this page">
+		<a href="#couple">Couple</a>
+		<a href="#family">Family</a>
+		<a href="#group">Group</a>
+		<a href="#hike">Add a Hike</a>
+		<a href="#contact">Contact</a>
+		<a class="k-pic-nav__cta" href="request-quote.html?service=Picnic&amp;package=Not%20sure%20yet" aria-label="Request a picnic quote">
+			<svg aria-hidden="true"><use href="#i-basket"/></svg>
+		</a>
+	</nav>
+</div>
+
+<!-- ================= INTRO ================= -->
+<section class="k-pic-wrap k-pic-intro" aria-labelledby="intro-title">
+	<div class="k-pic-intro__copy k-reveal">
+		<h2 id="intro-title">Relax outdoors, surrounded by nature.</h2>
+		<span class="k-pic-rule" aria-hidden="true"></span>
+		<p>Every picnic comes with mats, pillows, a full basket set, an electric cooler, snacks and swimming pool access.</p>
+	</div>
+	<figure class="k-pic-blob k-pic-blob--a k-reveal">
+		<img src="{% static 'images/khovhe/about.webp' %}" alt="A canvas tent behind potted palms, with a large tree and picnic bench in the background" loading="lazy">
+		<svg class="k-pic-birds" viewBox="0 0 160 90" aria-hidden="true">
+			<path class="k-pic-birds__clay" d="M26 40c6-10 14-14 24-12-8 2-12 6-14 12l10 4-12 2-6 10-2-12z"/>
+			<path class="k-pic-birds__gold" d="M78 70c4-6 9-8 15-7-5 1-7 4-8 7l6 3-7 1-4 6-1-7z"/>
+			<path class="k-pic-birds__sage" d="M122 22c6-9 13-12 22-11-7 2-11 6-12 11l9 4-11 1-5 9-2-11z"/>
+		</svg>
+	</figure>
+</section>
+
+<div class="k-pic-wrap k-pic-pair" aria-hidden="true">
+	<figure class="k-pic-blob k-pic-blob--b k-reveal"><img src="{% static 'images/khovhe/gallery-3.webp' %}" alt="" loading="lazy"></figure>
+	<figure class="k-pic-blob k-pic-blob--c k-reveal"><img src="{% static 'images/khovhe/gallery-2.webp' %}" alt="" loading="lazy"></figure>
+</div>
+
+<!-- ================= PACKAGES ================= -->
+<section class="k-pic-wrap k-pic-packages" aria-labelledby="packages-title">
+	<header class="k-pic-head k-reveal">
+		<h2 id="packages-title">Choose your picnic</h2>
+		<span class="k-pic-rule" aria-hidden="true"></span>
+	</header>
+	<div class="k-pic-options">
+		<article class="k-pic-option k-reveal" id="couple">
+			<p class="k-pic-option__tag">For two</p>
+			<h3>Couple Picnic</h3>
+			<p class="k-pic-option__price">R900</p>
+			<p>Plus champagne in the cooler, alcoholic or non-alcoholic.</p>
+			<a class="k-pic-btn" href="request-quote.html?service=Picnic&amp;package=Couple%20Picnic">Request Couple Picnic</a>
+		</article>
+		<article class="k-pic-option k-reveal" id="family">
+			<p class="k-pic-option__tag">For the family</p>
+			<h3>Family Picnic</h3>
+			<p class="k-pic-option__price">R2,500</p>
+			<p>Plus refreshments in the cooler and painting.</p>
+			<a class="k-pic-btn" href="request-quote.html?service=Picnic&amp;package=Family%20Picnic">Request Family Picnic</a>
+		</article>
+		<article class="k-pic-option k-reveal" id="group">
+			<p class="k-pic-option__tag">For friends</p>
+			<h3>Group Picnic</h3>
+			<p class="k-pic-option__price">R500 <span>per person</span></p>
+			<p>Plus refreshments in the cooler and painting.</p>
+			<a class="k-pic-btn" href="request-quote.html?service=Picnic&amp;package=Group%20Picnic">Request Group Picnic</a>
+		</article>
+	</div>
+	<ul class="k-pic-included k-reveal" aria-label="Included with every picnic">
+		<li><svg aria-hidden="true"><use href="#i-mat"/></svg>Picnic mats</li>
+		<li><svg aria-hidden="true"><use href="#i-pillow"/></svg>Picnic pillows</li>
+		<li><svg aria-hidden="true"><use href="#i-basket"/></svg>Full basket set</li>
+		<li><svg aria-hidden="true"><use href="#i-cooler"/></svg>Electric cooler</li>
+		<li><svg aria-hidden="true"><use href="#i-snacks"/></svg>Snacks</li>
+		<li><svg aria-hidden="true"><use href="#i-pool"/></svg>Swimming pool</li>
+	</ul>
+</section>
+
+<!-- ================= HIKE ADD-ON ================= -->
+<section class="k-pic-wrap k-pic-hike k-reveal" id="hike" aria-labelledby="hike-title">
+	<img src="{% static 'images/khovhe/trail-1.webp' %}" alt="Hikers climbing a rocky trail under a canopy of green trees" loading="lazy">
+	<div>
+		<h2 id="hike-title">Make a day of it</h2>
+		<p>Add a hike to the Meditation Area and Rock Flowing Water from R150.</p>
+		<a class="k-pic-btn k-pic-btn--line" href="hiking.html">See hiking options</a>
+	</div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="k-pic-wrap k-pic-close" id="contact" aria-labelledby="close-title">
+	<div class="k-reveal">
+		<h2 id="close-title">It&rsquo;s not just a journey &mdash; <br>it&rsquo;s a return to self.</h2>
+		<span class="k-pic-rule" aria-hidden="true"></span>
+		<p>Call <a href="tel:+27719168286">071 916 8286</a> or <a href="tel:+27762065657">076 206 5657</a>, or send a quote request.</p>
+		<a class="k-pic-btn" href="request-quote.html?service=Picnic&amp;package=Not%20sure%20yet">Request a Quote</a>
+	</div>
+	<svg class="k-pic-hills" viewBox="0 0 420 90" aria-hidden="true">
+		<path d="M0 84c40-18 70-30 110-26s60 20 100 12 70-40 120-36 70 30 90 50"/>
+		<path d="M150 70l18-26 12 14 10-12 22 24"/>
+		<path d="M300 48v32m-8-24 8-10 8 10m-14 10 6-8 6 8"/>
+		<rect x="40" y="62" width="26" height="14" rx="2"/><path d="M44 62c0-8 18-8 18 0"/>
+	</svg>
+</section>
+
+</main>
+
+{% include "partials/footer.html" %}
+<script src="{% static 'js/khovhe.js' %}" defer></script>
+</body>
+</html>

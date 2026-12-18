@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-ZA">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>About Khovhe Yavhimbi – Hiking, Camping &amp; Picnics</title>
+	<meta name="description" content="Discover the hiking, camping and picnic experiences, facilities and trails at Khovhe Yavhimbi.">
+	<meta name="theme-color" content="#2E4636">
+	<script>document.documentElement.className+=" js"</script>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32'%3E%3Cpath d='M1 30 17 6l7 10 5-7 18 21z' fill='%232E4636'/%3E%3C/svg%3E">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+	<link rel="stylesheet" href="{% static 'css/khovhe.css' %}">
+</head>
+<body class="k-ab-page">
+{% include "partials/page-loader.html" %}
+{% include "partials/icons.html" %}
+
+{% include "partials/header.html" %}
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="k-ab-hero" aria-labelledby="about-title">
+	<video class="k-ab-hero__media" id="about-background-video" muted loop playsinline preload="metadata" poster="{% static 'images/khovhe/hero.webp' %}" aria-hidden="true">
+		<source src="{% static 'videos/About-video.mp4' %}" type="video/mp4">
+	</video>
+	<div class="k-ab-hero__shade" aria-hidden="true"></div>
+	<div class="k-ab-wrap k-ab-hero__content">
+		<h1 id="about-title">About <br>Khovhe Yavhimbi</h1>
+		<p class="k-ab-hero__sub">Hiking, camping and picnics among old trees, <br>with mountain views</p>
+		<p class="k-ab-hero__tag">// It&rsquo;s not just a journey, it&rsquo;s a return to self</p>
+	</div>
+	<button class="k-about-hero__play" type="button" aria-label="Play background video" aria-pressed="false" aria-controls="about-background-video">
+		<svg class="k-about-hero__play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg>
+		<svg class="k-about-hero__pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 6h3v12H8zM14 6h3v12h-3z"/></svg>
+	</button>
+	<p class="k-about-hero__status" id="about-video-status" role="status" aria-live="polite"></p>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="k-ab-intro" aria-labelledby="intro-title">
+	<svg class="k-ab-rings" viewBox="0 0 200 200" aria-hidden="true">
+		<path d="M100 18c46 0 84 36 84 82s-38 82-84 82-84-36-84-82 38-82 84-82z"/>
+		<path d="M100 32c39 1 70 30 69 68s-31 69-70 68-68-32-67-69 30-68 68-67z"/>
+		<path d="M101 46c31 0 56 24 55 54s-25 55-56 54-54-26-53-55 24-53 54-53z"/>
+		<path d="M99 60c23 0 42 18 42 40s-20 41-42 40-40-19-40-41 18-39 40-39z"/>
+		<path d="M100 74c15 0 27 12 27 26s-12 27-27 26-26-12-26-26 11-26 26-26z"/>
+		<path d="M100 88c7 0 12 5 12 12s-5 12-12 12-12-5-12-12 5-12 12-12z"/>
+		<path d="M100 100l58 52M100 100l-30 74"/>
+	</svg>
+	<div class="k-ab-intro__grid">
+		<div class="k-ab-intro__left" aria-hidden="true">
+			<img class="k-ab-shot k-ab-shot--tall" src="{% static 'images/khovhe/about.webp' %}" alt="" loading="lazy">
+			<img class="k-ab-shot k-ab-shot--small" src="{% static 'images/khovhe/picnic.webp' %}" alt="" loading="lazy">
+		</div>
+		<div class="k-ab-intro__copy k-reveal">
+			<h2 id="intro-title">A place to spend time outdoors, with tents among old trees and the mountains in view.</h2>
+			<p>Khovhe Yavhimbi is an outdoor destination for hiking, camping and picnics. Tents sit on paved platforms among old trees, with mountain views.</p>
+			<p>Visitors can spend time by the swimming pool or braai area, explore named hiking places, and gather beneath string lights in the evenings.</p>
+			<p class="k-ab-note"><strong>Our story: to be added by the owners</strong> Who started it, why, and when: To be confirmed.</p>
+			<p class="k-ab-script">Find peace in nature</p>
+			<a class="k-ab-btn" href="request-quote.html">Plan your visit</a>
+		</div>
+		<div class="k-ab-intro__right" aria-hidden="true">
+			<img class="k-ab-shot k-ab-shot--side" src="{% static 'images/khovhe/gallery-2.webp' %}" alt="" loading="lazy">
+		</div>
+	</div>
+</section>
+
+<!-- ================= OFFERS BAND ================= -->
+<section class="k-ab-band" aria-labelledby="offers-title">
+	<img class="k-ab-band__texture" src="{% static 'images/khovhe/hiking.webp' %}" alt="" loading="lazy">
+	<div class="k-ab-wrap k-ab-band__inner">
+		<figure class="k-ab-band__photo k-reveal">
+			<img src="{% static 'images/khovhe/hero.webp' %}" alt="Tents beside the swimming pool among trees, with mountains in the distance" loading="lazy">
+		</figure>
+		<div class="k-ab-band__panel k-reveal">
+			<h2 id="offers-title">Choose your way <br>to be here</h2>
+			<p>Hike the trails, stay the night, or gather for a picnic.</p>
+			<ul class="k-ab-offers">
+				<li><a href="hiking.html">Hiking</a><span>Hikes from R150</span></li>
+				<li><a href="camping.html">Camping</a><span>Combos from R750 per night</span></li>
+				<li><a href="picnics.html">Picnics</a><span>Group R500/person, Couple R900, Family R2,500</span></li>
+			</ul>
+			<a class="k-ab-btn" href="packages.html">All packages</a>
+		</div>
+	</div>
+</section>
+
+<!-- ================= THE PLACE ================= -->
+<section class="k-ab-place" aria-labelledby="place-title">
+	<div class="k-ab-wrap k-ab-place__grid">
+		<div class="k-ab-place__copy k-reveal">
+			<h2 id="place-title">The Place</h2>
+			<p class="k-ab-spaced">Old trees, open air &amp; <br>a few things to find here</p>
+			<ul class="k-ab-facts">
+				<li>Swimming pool</li>
+				<li>Braai area</li>
+				<li>Toilet and shower with hot water</li>
+				<li>Fence and electric gate</li>
+				<li>Tents on paved platforms</li>
+				<li>Mountain views</li>
+			</ul>
+			<a class="k-ab-btn" href="camping.html">See camping</a>
+		</div>
+		<div class="k-ab-collage k-reveal">
+			<img class="k-ab-collage__small" src="{% static 'images/khovhe/trail-1.webp' %}" alt="Hikers climbing a rocky trail under a canopy of green trees" loading="lazy">
+			<p class="k-ab-collage__caption">&ldquo;You are more than enough, <br>keep your faith.&rdquo;</p>
+			<figure class="k-ab-collage__main">
+				<img src="{% static 'images/khovhe/camping.webp' %}" alt="Inside a canvas tent: a made bed with white linen and string lights" loading="lazy">
+			</figure>
+		</div>
+	</div>
+	<svg class="k-ab-fern" viewBox="0 0 120 120" aria-hidden="true">
+		<path d="M34 112c4-24 2-44-6-60M28 52c-8-2-16 2-20 10 10 2 16-2 20-10zm2 14c-10 0-16 6-18 14 10 0 16-4 18-14zm2 16c-8 2-12 8-12 16 8-2 12-6 12-16zM29 58c6-6 14-6 20 0-8 4-14 4-20 0zm3 16c6-6 14-4 18 2-8 2-14 2-18-2z"/>
+		<path d="M76 112V82M58 82c0-12 8-20 18-20s18 8 18 20zM66 74h2m6-6h2m6 8h2"/>
+		<path d="M98 112v-14M88 98c0-7 4-12 10-12s10 5 10 12z"/>
+		<path d="M10 112h104"/>
+	</svg>
+</section>
+
+<!-- ================= TRAILS ================= -->
+<section class="k-ab-trails" aria-labelledby="trails-title">
+	<div class="k-ab-wrap k-ab-trails__inner k-reveal">
+		<div>
+			<h2 id="trails-title" class="k-ab-spaced">Trails &amp; landmarks</h2>
+			<ul>
+				<li>Meditation Area</li>
+				<li>Rock Flowing Water</li>
+				<li>Matalelani</li>
+			</ul>
+			<p class="k-ab-tbc">Distance, duration and difficulty: To be confirmed.</p>
+		</div>
+		<a class="k-ab-link" href="hiking.html">See the hikes <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+	</div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section class="k-ab-visit" id="visit" aria-labelledby="visit-title">
+	<div class="k-ab-wrap k-ab-visit__grid">
+		<div class="k-reveal">
+			<p class="k-ab-script">Don&rsquo;t wait for tomorrow</p>
+			<h2 id="visit-title">Plan your visit</h2>
+			<p>Contact us about hiking, camping or picnics, or send a quote request and we&rsquo;ll reply with the details.</p>
+			<div class="k-ab-visit__actions">
+				<a class="k-ab-btn" href="request-quote.html">Request a Quote</a>
+				<a class="k-ab-btn k-ab-btn--line" href="tel:+27719168286">Call to book</a>
+			</div>
+		</div>
+		<dl class="k-ab-contact k-reveal">
+			<div><dt>Phone</dt><dd><a href="tel:+27719168286">071 916 8286</a> / <a href="tel:+27762065657">076 206 5657</a></dd></div>
+			<div><dt>Email</dt><dd><a href="mailto:musiiwar@icloud.com">musiiwar@icloud.com</a></dd></div>
+			<div><dt>Instagram &amp; TikTok</dt><dd><a href="https://www.instagram.com/khovhe.ya.vhimbi.h/" target="_blank" rel="noopener noreferrer">@khovhe.ya.vhimbi.h</a></dd></div>
+			<div><dt>Address &amp; directions</dt><dd class="k-ab-tbc">To be confirmed</dd></div>
+		</dl>
+	</div>
+</section>
+
+</main>
+
+{% include "partials/footer.html" %}
+<script src="{% static 'js/khovhe.js' %}" defer></script>
+</body>
+</html>

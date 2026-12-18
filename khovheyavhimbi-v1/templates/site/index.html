@@ -17,107 +17,119 @@
 	<link rel="stylesheet" href="{% static 'css/khovhe.css' %}">
 </head>
 
-<body>
+<body class="k-home">
 {% include "partials/page-loader.html" %}
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-	<symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 3-4 6 10z"/></symbol>
-	<symbol id="i-swim" viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 22c2 0 2-1.5 4-1.5S8 22 10 22s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V6a2 2 0 0 1 2-2M14 15V6a2 2 0 0 1 2-2M8 9h6"/></symbol>
-	<symbol id="i-hike" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 8v6l-3 7M12 14l3 7M12 10l4 3M12 10l-3 3"/></symbol>
-	<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
-	<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
-	<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
-	<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></symbol>
-	<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-	<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.3 2.6 2 4.4 5 4.6"/></symbol>
-	<symbol id="i-insta" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
-	<symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
-	<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
-</svg>
+{% include "partials/icons.html" %}
 
 {% include "partials/header.html" %}
 
 <main>
 
 <!-- ================= HERO ================= -->
-<section class="k-hero">
-	<img class="k-hero__img" src="{% static 'images/khovhe/hero.webp' %}" alt="Cream canvas tents on a stone platform beside a pool, framed by trees and distant mountains" fetchpriority="high">
-	<div class="container k-hero__content">
-		<p class="k-eyebrow k-eyebrow--light">Outdoor adventure &amp; leisure destination</p>
-		<h1>Escape the Ordinary. <em>Experience Khovhe Yavhimbi.</em></h1>
-		<p class="k-hero__lead">Picnics beneath the trees, hiking trails through wild terrain and nights spent camping with the mountains in view. Slow down, step outside and make time for nature.</p>
-		<div class="k-hero__cta">
-			<a href="#experiences" class="k-btn k-btn--light">Explore Our Experiences</a>
-			<a href="request-quote.html?package=Not%20sure%20yet" class="k-btn k-btn--outline-light">Request a Quote</a>
-		</div>
+<section class="k-home-hero" aria-labelledby="home-title">
+	<img class="k-home-hero__img" src="{% static 'images/khovhe/hero.webp' %}" alt="Cream canvas tents on a stone platform beside a pool, framed by trees and distant mountains" fetchpriority="high">
+	<div class="k-home-hero__shade" aria-hidden="true"></div>
+	<div class="k-home-frame k-home-hero__content">
+		<h1 id="home-title">Escape the ordinary</h1>
+		<p>Picnics beneath old trees, hiking trails into the hills and nights camping with the mountains in view. Slow down, breathe out and make time for nature.</p>
 	</div>
+
+	<form class="k-home-frame k-booking-bar" id="home-booking" action="request-quote.html" method="get" aria-label="Start a quote request">
+		<input type="hidden" name="package" value="Not sure yet">
+		<div class="k-booking-bar__field">
+			<label for="hb-service">Experience</label>
+			<select id="hb-service" name="service">
+				<option value="Camping stay">Camping</option>
+				<option value="Hike">Hiking</option>
+				<option value="Picnic">Picnic</option>
+			</select>
+		</div>
+		<div class="k-booking-bar__field">
+			<label for="hb-date">Date</label>
+			<input id="hb-date" name="date" type="date" placeholder="Choose a date">
+		</div>
+		<div class="k-booking-bar__field k-booking-bar__field--people">
+			<label for="hb-people">People</label>
+			<div class="k-stepper">
+				<button type="button" data-step="-1" aria-label="Fewer people" aria-controls="hb-people">&minus;</button>
+				<input id="hb-people" name="people" type="number" min="1" max="99" value="2" inputmode="numeric">
+				<button type="button" data-step="1" aria-label="More people" aria-controls="hb-people">+</button>
+			</div>
+		</div>
+		<button class="k-booking-bar__submit" type="submit">Request a quote</button>
+	</form>
 </section>
 
+<div class="k-home-body">
+
 <!-- ================= ABOUT ================= -->
-<section class="k-section" id="about">
-	<div class="container">
-		<div class="row align-items-center g-5">
-			<div class="col-lg-6 order-2 order-lg-1 k-reveal">
-				<p class="k-eyebrow">About Khovhe Yavhimbi</p>
-				<h2>A quiet corner of the outdoors, made for slowing down.</h2>
-				<p>Khovhe Yavhimbi is a place to breathe out. Wake up in a comfortable tent among old trees, spend an afternoon on a picnic blanket in the open air, or lace up your boots and follow the trails into the hills.</p>
-				<p>Whether you come for an adventure, a weekend away or simply some peace and quiet, everything here is built around the landscape, so you can switch off and enjoy it.</p>
-				<ul class="k-points">
-					<li><svg class="ico" aria-hidden="true"><use href="#i-mountain"/></svg><span>Mountain views</span></li>
-					<li><svg class="ico" aria-hidden="true"><use href="#i-swim"/></svg><span>Pool on site</span></li>
-					<li><svg class="ico" aria-hidden="true"><use href="#i-hike"/></svg><span>Signed hiking trails</span></li>
-					<li><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><span>Evenings under string lights</span></li>
-				</ul>
-				<a href="#experiences" class="k-link">Find your experience <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-			</div>
-			<div class="col-lg-6 order-1 order-lg-2 k-reveal">
-				<figure class="k-about-photo">
-					<img src="{% static 'images/khovhe/about.webp' %}" alt="A canvas tent behind potted palms, with a large tree and picnic bench in the background" loading="lazy">
-				</figure>
-			</div>
+<section class="k-home-about" id="about" aria-labelledby="about-title">
+	<div class="k-home-frame k-home-about__grid">
+		<p class="k-home-label">About us</p>
+		<h2 id="about-title" class="k-reveal">Unwind in comfort, in the heart of nature</h2>
+		<div class="k-home-about__copy k-reveal">
+			<p>Khovhe Yavhimbi is a quiet outdoor destination set among old trees, with mountain views in every direction. Wake up in a comfortable tent, spend an afternoon on a picnic blanket, or lace up your boots and follow the trails into the hills.</p>
+			<p>Tents sit on paved platforms, with a hot-water toilet and shower, a swimming pool, a braai area and string lights for the evenings. The whole site is fenced, with an electric gate, so you can switch off and enjoy it.</p>
 		</div>
 	</div>
 </section>
 
 <!-- ================= EXPERIENCES ================= -->
-<section class="k-section k-section--beige" id="experiences">
-	<div class="container">
-		<header class="k-head k-reveal">
-			<p class="k-eyebrow">What we offer</p>
-			<h2>Our Experiences</h2>
-			<p>Three ways to spend time outdoors. Pick one, or combine them.</p>
-		</header>
-		<div class="row g-4">
-			<div class="col-md-4 k-reveal">
-				<article class="k-xcard">
-					<img src="{% static 'images/khovhe/picnic.webp' %}" alt="Wooden chairs and a table on a stone platform beneath an old tree" loading="lazy">
-					<div class="k-xcard__body">
-						<h3>Picnic Experiences</h3>
-						<p>Relaxed outdoor spaces surrounded by nature. Options for individuals, couples and groups.</p>
-						<a href="request-quote.html?service=Picnic&amp;package=Not%20sure%20yet" class="k-xcard__link">Request a Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-					</div>
-				</article>
+<section class="k-home-experiences" id="experiences" aria-label="Our experiences">
+	<div class="k-home-frame">
+
+		<article class="k-split k-split--bark k-reveal" aria-labelledby="exp-camping">
+			<div class="k-split__panel">
+				<ul class="k-split__tags" aria-label="Camping highlights">
+					<li>tents</li><li>pool</li><li>braai</li>
+				</ul>
+				<div class="k-split__text">
+					<h2 id="exp-camping">Camping</h2>
+					<p>Sleep outdoors in comfort. Our tented combos come with a camping bed, two bags of wood, the braai area, hot-water facilities, the pool and hiking. Combos start at R750 per night, or bring your own tent for R400.</p>
+					<a class="k-split__link" href="camping.html">See camping combos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+				</div>
 			</div>
-			<div class="col-md-4 k-reveal">
-				<article class="k-xcard">
-					<img src="{% static 'images/khovhe/hiking.webp' %}" alt="A leaf-covered forest trail with a signpost beside twisting vines" loading="lazy">
-					<div class="k-xcard__body">
-						<h3>Hiking Adventures</h3>
-						<p>Explore our trails through rocky, wooded terrain, with scenery to match every effort.</p>
-						<a href="hiking.html" class="k-xcard__link">Explore More <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-					</div>
-				</article>
+			<div class="k-split__media" data-carousel>
+				<img src="{% static 'images/khovhe/gallery-3.webp' %}" alt="A tent at dusk with string lights and a wooden chair" loading="lazy" class="is-active">
+				<img src="{% static 'images/khovhe/hero.webp' %}" alt="Tents beside the swimming pool, with mountains in the distance" loading="lazy">
+				<img src="{% static 'images/khovhe/camping.webp' %}" alt="Inside a tent: a made bed with white linen and string lights" loading="lazy">
 			</div>
-			<div class="col-md-4 k-reveal">
-				<article class="k-xcard">
-					<img src="{% static 'images/khovhe/camping.webp' %}" alt="Inside a canvas tent: a made bed with white linen, a sage blanket and string lights" loading="lazy">
-					<div class="k-xcard__body">
-						<h3>Camping Experiences</h3>
-						<p>Sleep outdoors in comfort. Choose from our tent options and request pricing for your dates.</p>
-						<a href="packages.html#camping-packages" class="k-xcard__link">Explore More <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-					</div>
-				</article>
+		</article>
+
+		<article class="k-split k-split--moss k-split--flip k-reveal" aria-labelledby="exp-hiking">
+			<div class="k-split__panel">
+				<ul class="k-split__tags" aria-label="Hiking highlights">
+					<li>trails</li><li>stillness</li><li>views</li>
+				</ul>
+				<div class="k-split__text">
+					<h2 id="exp-hiking">Hiking</h2>
+					<p>Follow the trails to the Meditation Area, Rock Flowing Water and Matalelani. Signs along the way carry words of encouragement. Hikes start at R150, with coffee-break options for groups of five or more.</p>
+					<a class="k-split__link" href="hiking.html">Explore the trails <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+				</div>
 			</div>
-		</div>
+			<div class="k-split__media" data-carousel>
+				<img src="{% static 'images/khovhe/trail-1.webp' %}" alt="Hikers climbing a rocky trail under a canopy of green trees" loading="lazy" class="is-active">
+				<img src="{% static 'images/khovhe/hiking.webp' %}" alt="A leaf-covered forest trail with a signpost among twisting vines" loading="lazy">
+			</div>
+		</article>
+
+		<article class="k-split k-split--bark k-reveal" aria-labelledby="exp-picnics">
+			<div class="k-split__panel">
+				<ul class="k-split__tags" aria-label="Picnic highlights">
+					<li>couples</li><li>family</li><li>friends</li>
+				</ul>
+				<div class="k-split__text">
+					<h2 id="exp-picnics">Picnics</h2>
+					<p>Make room for time together. Couple, Family and Group picnics come with mats, pillows, a full basket set, a cooler and snacks, and every picnic includes the swimming pool.</p>
+					<a class="k-split__link" href="picnics.html">Choose a picnic <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+				</div>
+			</div>
+			<div class="k-split__media" data-carousel>
+				<img src="{% static 'images/khovhe/picnic.webp' %}" alt="Wooden chairs and a table on a stone platform beneath an old tree" loading="lazy" class="is-active">
+				<img src="{% static 'images/khovhe/gallery-1.webp' %}" alt="Potted palms and seating around a picnic setting" loading="lazy">
+			</div>
+		</article>
+
 	</div>
 </section>
 
@@ -254,27 +266,14 @@
 
 
 <!-- ================= GALLERY ================= -->
-<section class="k-section" id="gallery">
-	<div class="container">
-		<header class="k-gallery-heading k-reveal">
-			<p class="k-eyebrow">A glimpse of the outdoors</p>
-			<h2>Moments worth remembering</h2>
+<section class="k-home-gallery" id="gallery" aria-labelledby="gallery-title">
+	<div class="k-home-frame">
+		<div class="k-home-gallery__head k-reveal">
+			<p class="k-home-label">Gallery</p>
+			<h2 id="gallery-title">Moments worth remembering</h2>
 			<p>It&rsquo;s not just a journey, it&rsquo;s a return to self.</p>
-		</header>
-		<div class="k-gallery-intro k-reveal">
-			<p class="k-gallery-intro__copy">Spend a day by the pool, settle in among old trees, or take in the mountain views. Khovhe Yavhimbi brings camping, picnics and hiking together in one quiet outdoor setting.</p>
-			<div class="k-gallery-facts">
-				<div>
-					<p class="k-eyebrow">Stay</p>
-					<p>Tents on paved platforms, with a toilet and shower with hot water.</p>
-				</div>
-				<div>
-					<p class="k-eyebrow">Spend the day</p>
-					<p>Picnics, the swimming pool and a braai area.</p>
-				</div>
-			</div>
 		</div>
-		<div class="k-gallery k-reveal" role="group" aria-label="Photos of Khovhe Yavhimbi">
+		<div class="k-gallery k-home-gallery__grid k-reveal" role="group" aria-label="Photos of Khovhe Yavhimbi">
 			<button class="k-gallery__a" data-full="{% static 'images/khovhe/gallery-2.webp' %}" aria-label="View photo: tent beside the pool">
 				<img src="{% static 'images/khovhe/gallery-2.webp' %}" alt="A cream tent beside the swimming pool among the trees" loading="lazy">
 			</button>
@@ -288,23 +287,22 @@
 				<img src="{% static 'images/khovhe/about.webp' %}" alt="A tent set among old trees on a paved platform" loading="lazy">
 			</button>
 		</div>
-		<a href="request-quote.html?package=Not%20sure%20yet" class="k-link k-gallery-cta">Plan your visit <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 	</div>
 </section>
 
 <!-- ================= REQUEST A QUOTE ================= -->
-<section class="k-section k-quote k-quote--landing" id="quote">
-	<div class="container">
-		<div class="k-quote-landing k-reveal">
-			<div>
-				<p class="k-eyebrow k-eyebrow--light">Request a quote</p>
-				<h2>Tell us how you would like to unwind.</h2>
-				<p>Choose a service, pick your dates and send your request. We will come back to you with a quote.</p>
-			</div>
-			<a href="request-quote.html?package=Not%20sure%20yet" class="k-btn k-btn--light">Request a Quote</a>
+<section class="k-home-cta" id="quote" aria-labelledby="quote-title">
+	<div class="k-home-frame k-home-cta__inner k-reveal">
+		<div>
+			<p class="k-home-label k-home-label--light">Request a quote</p>
+			<h2 id="quote-title">Tell us how you would like to unwind</h2>
+			<p>Choose an experience, pick your date and send your request. We&rsquo;ll come back to you with a quote.</p>
 		</div>
+		<a href="request-quote.html?package=Not%20sure%20yet" class="k-booking-bar__submit k-home-cta__btn">Request a quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 	</div>
 </section>
+
+</div>
 
 </main>
 

@@ -2,9 +2,6 @@
 (function () {
 	'use strict';
 
-	/* TODO: confirm the bookings WhatsApp number; use international format without +. */
-	var BOOKINGS_NUMBER = '27762065657';
-
 	var $ = function (s, c) { return (c || document).querySelector(s); };
 	var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
@@ -72,6 +69,44 @@
 			$$('#k-nav a').forEach(function (a) { a.addEventListener('click', closeMenu); });
 		}
 
+		/* ---------- About hero video ---------- */
+		var heroVideo = $('#about-background-video');
+		var heroVideoButton = $('.k-about-hero__play');
+		if (heroVideo && heroVideoButton) {
+			var playIcon = $('.k-about-hero__play-icon', heroVideoButton);
+			var pauseIcon = $('.k-about-hero__pause-icon', heroVideoButton);
+			var videoStatus = $('#about-video-status');
+
+			function setVideoPlaying(playing) {
+				heroVideoButton.setAttribute('aria-pressed', String(playing));
+				heroVideoButton.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+				playIcon.hidden = playing;
+				pauseIcon.hidden = !playing;
+			}
+
+			heroVideo.addEventListener('play', function () { setVideoPlaying(true); });
+			heroVideo.addEventListener('pause', function () { setVideoPlaying(false); });
+			heroVideo.addEventListener('error', function () {
+				var error = heroVideo.error;
+				console.error('Could not load the About page background video.', error);
+				videoStatus.textContent = 'The background video could not be loaded.';
+			});
+			heroVideoButton.addEventListener('click', function () {
+				if (!heroVideo.paused) {
+					heroVideo.pause();
+					return;
+				}
+
+				var playRequest = heroVideo.play();
+				if (playRequest && typeof playRequest.catch === 'function') {
+					playRequest.catch(function (error) {
+						console.error('Could not play the About page background video.', error);
+						videoStatus.textContent = 'The background video could not start. Please try again.';
+					});
+				}
+			});
+		}
+
 		/* ---------- Reveal on scroll ---------- */
 		var reveals = $$('.k-reveal');
 		if ('IntersectionObserver' in window) {
@@ -94,7 +129,6 @@
 			var packageEl = $('#f-package', form);
 			var addonEl = $('#f-addon', form);
 			var button = $('#quote-submit', form);
-			var done = $('#quote-done', form);
 			var submitText = button.textContent;
 			var now = new Date();
 			dateEl.min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
@@ -184,87 +218,139 @@
 				});
 			});
 
-			function formatDate(value) {
-				var parts = value.split('-');
-				return new Date(+parts[0], +parts[1] - 1, +parts[2]).toLocaleDateString('en-ZA', {
-					weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-				});
-			}
-
 			form.addEventListener('submit', function (e) {
-				if (form.hasAttribute('data-server-submit')) return;
-				e.preventDefault();
 				var firstInvalid = null;
 				fields.forEach(function (field) {
 					if (!validateField(field) && !firstInvalid) firstInvalid = field;
 				});
 				if (firstInvalid) {
+					e.preventDefault();
 					firstInvalid.focus();
 					return;
 				}
-
-				var values = {
-					name: form.elements.name.value.trim(),
-					email: form.elements.email.value.trim(),
-					phone: form.elements.phone.value.trim(),
-					service: serviceEl.value,
-					package: packageEl.value,
-					addon: addonEl.value,
-					date: formatDate(form.elements.date.value),
-					people: form.elements.people.value,
-					requests: form.elements.notes.value.trim()
-				};
-				var lines = [
-					'*Quote request – Khovhe Yavhimbi*',
-					'Name: ' + values.name,
-					'Email: ' + values.email,
-					'Contact number: ' + values.phone,
-					'Service: ' + values.service,
-					'Package: ' + values.package,
-					'Preferred date: ' + values.date,
-					'Number of people: ' + values.people
-				];
-				if (values.addon) lines.push('Additional picnic or hiking package: ' + values.addon);
-				if (values.requests) lines.push('Additional requests: ' + values.requests);
-				var url = 'https://wa.me/' + BOOKINGS_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-
 				button.disabled = true;
-				button.textContent = 'Opening WhatsApp…';
-				window.open(url, '_blank', 'noopener');
-
-				done.textContent = "Thanks, we'll reply with your quote shortly.";
-				var fallback = document.createElement('a');
-				fallback.href = url;
-				fallback.target = '_blank';
-				fallback.rel = 'noopener noreferrer';
-				fallback.textContent = 'If WhatsApp did not open, open your request here.';
-				done.appendChild(document.createElement('br'));
-				done.appendChild(fallback);
-				done.hidden = false;
-				done.focus();
-
-				window.setTimeout(function () {
-					button.disabled = false;
-					button.textContent = submitText;
-				}, 900);
+				button.textContent = 'Sending…';
+			});
+			window.addEventListener('pageshow', function () {
+				button.disabled = false;
+				button.textContent = submitText;
 			});
 		}
+
+		/* ---------- Home booking bar ---------- */
+		var booking = $('#home-booking');
+		if (booking) {
+			var bookingDate = $('#hb-date', booking);
+			var people = $('#hb-people', booking);
+			var today = new Date();
+			bookingDate.min = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+			function markDate() { bookingDate.classList.toggle('has-value', !!bookingDate.value); }
+			bookingDate.addEventListener('input', markDate);
+			bookingDate.addEventListener('change', markDate);
+			markDate();
+
+			$$('[data-step]', booking).forEach(function (stepButton) {
+				stepButton.addEventListener('click', function () {
+					var current = parseInt(people.value, 10) || 1;
+					var next = current + Number(stepButton.getAttribute('data-step'));
+					people.value = Math.min(Math.max(next, Number(people.min) || 1), Number(people.max) || 99);
+				});
+			});
+
+			booking.addEventListener('submit', function () {
+				/* Leave out empty or invalid values so the quote form starts clean. */
+				if (!bookingDate.value || bookingDate.value < bookingDate.min) bookingDate.disabled = true;
+				var count = parseInt(people.value, 10);
+				if (!(count >= 1)) people.disabled = true;
+			});
+			window.addEventListener('pageshow', function () {
+				bookingDate.disabled = false;
+				people.disabled = false;
+			});
+		}
+
+		/* ---------- Split-panel photo carousels ---------- */
+		var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		$$('[data-carousel]').forEach(function (carousel) {
+			var slides = $$('img', carousel);
+			if (slides.length < 2) return;
+			var index = 0;
+			var timer = null;
+			var dots = document.createElement('div');
+			dots.className = 'k-split__dots';
+
+			function show(next) {
+				index = (next + slides.length) % slides.length;
+				slides.forEach(function (slide, i) {
+					slide.classList.toggle('is-active', i === index);
+					slide.setAttribute('aria-hidden', String(i !== index));
+				});
+				$$('button', dots).forEach(function (dot, i) {
+					dot.setAttribute('aria-current', String(i === index));
+				});
+			}
+			function stop() { window.clearInterval(timer); timer = null; }
+			function start() {
+				if (reduceMotion || timer) return;
+				timer = window.setInterval(function () { show(index + 1); }, 6000);
+			}
+
+			slides.forEach(function (slide, i) {
+				var dot = document.createElement('button');
+				dot.type = 'button';
+				dot.setAttribute('aria-label', 'Show photo ' + (i + 1) + ' of ' + slides.length);
+				dot.addEventListener('click', function () { stop(); show(i); });
+				dots.appendChild(dot);
+			});
+			carousel.appendChild(dots);
+			show(0);
+
+			carousel.addEventListener('mouseenter', stop);
+			carousel.addEventListener('mouseleave', start);
+			carousel.addEventListener('focusin', stop);
+			if ('IntersectionObserver' in window) {
+				new IntersectionObserver(function (entries) {
+					entries[0].isIntersecting ? start() : stop();
+				}).observe(carousel);
+			} else {
+				start();
+			}
+		});
 
 		/* ---------- Lightbox ---------- */
 		var lb = $('#k-lightbox');
 		if (lb) {
 			var lbImg = $('img', lb);
-			$$('.k-gallery button').forEach(function (b) {
+			var lbClose = $('.k-lightbox__close', lb);
+			var lastTrigger = null;
+			function closeLb() {
+				if (lb.hidden) return;
+				lb.hidden = true;
+				document.body.style.overflow = '';
+				if (lastTrigger) lastTrigger.focus();
+			}
+			$$('.k-gallery button[data-full]').forEach(function (b) {
 				b.addEventListener('click', function () {
+					lastTrigger = b;
 					lbImg.src = b.getAttribute('data-full');
 					lbImg.alt = $('img', b).alt;
 					lb.hidden = false;
 					document.body.style.overflow = 'hidden';
+					if (lbClose) lbClose.focus();
 				});
 			});
-			function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
-			lb.addEventListener('click', closeLb);
-			document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeLb(); closeMenu(); } });
+			lb.addEventListener('click', function (e) {
+				if (e.target === lb) closeLb();
+			});
+			if (lbClose) lbClose.addEventListener('click', closeLb);
+			lb.addEventListener('keydown', function (e) {
+				if (e.key !== 'Tab' || !lbClose) return;
+				e.preventDefault();
+				lbClose.focus();
+			});
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape') { closeLb(); closeMenu(); }
+			});
 		}
 
 		/* ---------- Placeholders & footer ---------- */
